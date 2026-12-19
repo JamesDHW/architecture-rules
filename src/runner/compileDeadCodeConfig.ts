@@ -4,7 +4,11 @@ import { isEntryFile } from "../analysis/publicExports.js";
 import { rootWorkspace, workspaceOf } from "../analysis/workspaces.js";
 import { exactSelector } from "./compileOxlintConfig.js";
 
-type WorkspaceConfig = { readonly entry: readonly string[]; readonly project: readonly string[] };
+/**
+ * Next.js's plugin makes every page, layout and route file an entry of its own, so a routed page nothing links to could
+ * never be reported. Turned off, a page is reachable only through a layer's entry.
+ */
+type WorkspaceConfig = { readonly entry: readonly string[]; readonly project: readonly string[]; readonly next: false };
 
 export type DeadCodeConfig = { readonly workspaces: Readonly<Record<string, WorkspaceConfig>>; readonly includeEntryExports: true };
 
@@ -29,6 +33,7 @@ export const compileDeadCodeConfig = (files: readonly ClassifiedFile[], workspac
     workspaces: Object.fromEntries([...byWorkspace].map(([workspace, members]) => [workspace, {
       entry: members.filter(isEntry).map((file) => selectorIn(workspace, file)),
       project: members.map((file) => selectorIn(workspace, file)),
+      next: false,
     }])),
     includeEntryExports: true,
   };

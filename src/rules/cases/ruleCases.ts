@@ -18,6 +18,7 @@ import { noBindingAliasCases } from "./noBindingAlias.cases.js";
 import { noBooleanIfElseCases } from "./noBooleanIfElse.cases.js";
 import { noCapturedMutationCases } from "./noCapturedMutation.cases.js";
 import { noCollapsibleIfCases } from "./noCollapsibleIf.cases.js";
+import { noConstantRefCases } from "./noConstantRef.cases.js";
 import { noDeepRelativeImportsCases } from "./noDeepRelativeImports.cases.js";
 import { noElseCases } from "./noElse.cases.js";
 import { noEmbeddedCodeCases } from "./noEmbeddedCode.cases.js";
@@ -26,7 +27,9 @@ import { noFinallyCases } from "./noFinally.cases.js";
 import { noLetCases } from "./noLet.cases.js";
 import { noLoopJumpsCases } from "./noLoopJumps.cases.js";
 import { noRawExceptionsCases } from "./noRawExceptions.cases.js";
+import { noStaticMemoizationCases } from "./noStaticMemoization.cases.js";
 import { noTypeAssertionsCases } from "./noTypeAssertions.cases.js";
+import { noUnneededUseCallbackCases } from "./noUnneededUseCallback.cases.js";
 import { onePathOneResultCases } from "./onePathOneResult.cases.js";
 import { preferSingleBooleanReturnCases } from "./preferSingleBooleanReturn.cases.js";
 import { preferSwitchCases } from "./preferSwitch.cases.js";
@@ -56,6 +59,7 @@ export const ruleCases: Readonly<Record<string, readonly RuleCases[]>> = {
   "no-boolean-if-else": noBooleanIfElseCases,
   "no-captured-mutation": noCapturedMutationCases,
   "no-collapsible-if": noCollapsibleIfCases,
+  "no-constant-ref": noConstantRefCases,
   "no-deep-relative-imports": noDeepRelativeImportsCases,
   "no-else": noElseCases,
   "no-embedded-code": noEmbeddedCodeCases,
@@ -64,7 +68,9 @@ export const ruleCases: Readonly<Record<string, readonly RuleCases[]>> = {
   "no-let": noLetCases,
   "no-loop-jumps": noLoopJumpsCases,
   "no-raw-exceptions": noRawExceptionsCases,
+  "no-static-memoization": noStaticMemoizationCases,
   "no-type-assertions": noTypeAssertionsCases,
+  "no-unneeded-use-callback": noUnneededUseCallbackCases,
   "one-path-one-result": onePathOneResultCases,
   "prefer-single-boolean-return": preferSingleBooleanReturnCases,
   "prefer-switch": preferSwitchCases,

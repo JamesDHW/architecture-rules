@@ -21,6 +21,7 @@ export const compileDeadCodeConfig = (files, workspaces, configFile) => {
         workspaces: Object.fromEntries([...byWorkspace].map(([workspace, members]) => [workspace, {
                 entry: members.filter(isEntry).map((file) => selectorIn(workspace, file)),
                 project: members.map((file) => selectorIn(workspace, file)),
+                next: false,
             }])),
         includeEntryExports: true,
     };

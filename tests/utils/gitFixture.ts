@@ -15,8 +15,8 @@ export default defineArchitecture({
   naming: { case: "camelCase" },
   ${adoption}
   layers: {
-    domain: { description: "Domain", files: ["src/domain/**/*.ts"], entry: { reason: "Fixture.", exports: "all" }, dependencies: { internal: [] } },
-    ui: { description: "UI", files: ["src/ui/**/*.ts"], entry: { reason: "Fixture.", exports: "all" }, dependencies: { internal: ["domain"] } },
+    domain: { description: "Domain", files: ["src/domain/**/*.ts"], entry: { all: true, reason: "Fixture.", exports: "all" }, dependencies: { internal: [] } },
+    ui: { description: "UI", files: ["src/ui/**/*.ts"], entry: { all: true, reason: "Fixture.", exports: "all" }, dependencies: { internal: ["domain"] } },
   },
 });`;
 

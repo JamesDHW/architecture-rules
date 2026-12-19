@@ -16,7 +16,7 @@ export declare const TERM_FIELDS: readonly ["definition", "avoid", "type"];
 export declare const NAMING_FIELDS: readonly ["case", "prefix", "suffixes", "requiredSuffix", "allowedNames"];
 export declare const DEPENDENCY_FIELDS: readonly ["internal", "external", "assets"];
 export declare const GENERATED_FIELDS: readonly ["reason"];
-export declare const ENTRY_FIELDS: readonly ["reason", "files", "exports"];
+export declare const ENTRY_FIELDS: readonly ["reason", "files", "all", "exports"];
 export declare const RULE_SETTING_FIELDS: readonly ["severity", "options", "reason"];
 export declare const REFERENCE_MODES: readonly ["follow", "explicit"];
 export declare const SEVERITIES: readonly ["off", "warn", "error"];

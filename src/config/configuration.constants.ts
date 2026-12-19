@@ -17,7 +17,7 @@ export const TERM_FIELDS = ["definition", "avoid", "type"] as const;
 export const NAMING_FIELDS = ["case", "prefix", "suffixes", "requiredSuffix", "allowedNames"] as const;
 export const DEPENDENCY_FIELDS = ["internal", "external", "assets"] as const;
 export const GENERATED_FIELDS = ["reason"] as const;
-export const ENTRY_FIELDS = ["reason", "files", "exports"] as const;
+export const ENTRY_FIELDS = ["reason", "files", "all", "exports"] as const;
 export const RULE_SETTING_FIELDS = ["severity", "options", "reason"] as const;
 
 export const REFERENCE_MODES = ["follow", "explicit"] as const;

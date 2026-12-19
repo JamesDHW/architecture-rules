@@ -29,9 +29,9 @@ const usedExports = (exports: NonNullable<LayerDescription["entry"]>["exports"])
   return exports === "all" ? "all exports public" : `exports ${exports.join(", ")}`;
 };
 
-const describeEntry = ({ reason, files, exports }: NonNullable<LayerDescription["entry"]>): string => {
-  const which = files === undefined ? "every file" : files.join(", ");
-  return `${which}; ${usedExports(exports)}: ${reason}`;
+const describeEntry = (entry: NonNullable<LayerDescription["entry"]>): string => {
+  const which = entry.all === true ? "every file" : entry.files.join(", ");
+  return `${which}; ${usedExports(entry.exports)}: ${entry.reason}`;
 };
 
 const layerLines = (layer: LayerDescription, width: number): readonly string[] => {

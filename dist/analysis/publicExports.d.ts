@@ -1,6 +1,6 @@
 import type { Project } from "typescript/unstable/sync";
 import type { ClassifiedFile } from "./inventory.js";
-/** Whether the file is an entry: its layer is marked entry, and the entry's files (all, by default) include it. */
+/** Whether the file is an entry: its layer is marked entry, and the entry covers every file of the layer or lists this one. */
 export declare const isEntryFile: (file: ClassifiedFile) => boolean;
 /** Public exports, keyed `file:name`, or `file:*` when every export of the file is public. */
 export type PublicExports = ReadonlySet<string>;

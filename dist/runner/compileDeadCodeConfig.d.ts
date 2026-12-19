@@ -1,7 +1,12 @@
 import type { ClassifiedFile } from "../analysis/inventory.js";
+/**
+ * Next.js's plugin makes every page, layout and route file an entry of its own, so a routed page nothing links to could
+ * never be reported. Turned off, a page is reachable only through a layer's entry.
+ */
 type WorkspaceConfig = {
     readonly entry: readonly string[];
     readonly project: readonly string[];
+    readonly next: false;
 };
 export type DeadCodeConfig = {
     readonly workspaces: Readonly<Record<string, WorkspaceConfig>>;

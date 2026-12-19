@@ -103,7 +103,7 @@ describe.runIf(process.env.ARCHITECTURE_NATIVE_TESTS === "1")("language server",
       "architecture.config.ts": `import { defineArchitecture } from ${JSON.stringify(pathToFileURL(resolve("dist/index.js")).href)};
 export default defineArchitecture({
   projects: { tsconfigs: ["tsconfig.json"] },
-  layers: { app: { description: "App", files: ["src/**"], entry: { reason: "Started by the fixture.", exports: ["value"] } } },
+  layers: { app: { description: "App", files: ["src/**"], entry: { all: true, reason: "Started by the fixture.", exports: ["value"] } } },
 });`,
     });
     const cli = spawnSync(process.execPath, [resolve("dist/cli.js"), "--json"], { cwd: root, encoding: "utf8" });

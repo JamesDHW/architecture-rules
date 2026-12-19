@@ -18,7 +18,7 @@ export default defineArchitecture({
   layers: {
     domain: {
       description: "Domain", files: ["src/domain/**/*.ts"], glossary: "sales", rules: ${domainRules},
-      entry: { reason: "Fixture.", exports: "all" }, dependencies: { internal: ["domain"] },
+      entry: { all: true, reason: "Fixture.", exports: "all" }, dependencies: { internal: ["domain"] },
     },
   },
 });`;

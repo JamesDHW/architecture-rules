@@ -26,7 +26,7 @@ export default defineArchitecture({
       description: "Canonical rule definitions and their lint implementations.",
       files: ["src/rules/**/*.ts"],
       naming: { case: "camelCase", suffixes: [".rule", ".rules", ".constants", ".cases"] },
-      dependencies: { internal: ["rules", "core"], external: ["eslint", "oxlint", "node:path"] },
+      dependencies: { internal: ["rules", "core"], external: ["eslint", "oxlint", "eslint-plugin-react-you-might-not-need-an-effect", "node:path"] },
       rules: {
         "no-embedded-code": { severity: "off", reason: "Rule descriptions, guidance and test cases are code samples, written as strings on purpose." },
       },
@@ -88,13 +88,13 @@ export default defineArchitecture({
     api: {
       description: "Public package entry points.",
       files: ["src/index.ts", "src/plugin.ts"],
-      entry: { reason: "package.json exports these modules as the package's public API.", exports: "all" },
+      entry: { all: true, reason: "package.json exports these modules as the package's public API.", exports: "all" },
       dependencies: { internal: ["config", "rules", "core"], external: ["eslint"] },
     },
     tests: {
       description: "Executable tests, one file per subject.",
       files: ["tests/**/*.test.ts"],
-      entry: { reason: "Vitest runs every test file." },
+      entry: { all: true, reason: "Vitest runs every test file." },
       development: true,
       naming: { case: "camelCase", requiredSuffix: ".test", suffixes: [".rule"] },
       rules: {
@@ -104,7 +104,7 @@ export default defineArchitecture({
       },
       dependencies: {
         internal: ["testSupport", "api", "cli", "editor", "runner", "analysis", "config", "rules", "core", "errors"],
-        external: ["eslint", "vitest", "node:child_process", "node:fs", "node:module", "node:path", "node:url"],
+        external: ["eslint", "eslint-plugin-react-you-might-not-need-an-effect", "vitest", "node:child_process", "node:fs", "node:module", "node:path", "node:url"],
       },
     },
     testSupport: {
@@ -122,7 +122,7 @@ export default defineArchitecture({
     typeTests: {
       description: "Compile-only assertions on the public configuration types.",
       files: ["tests/types/**/*.ts"],
-      entry: { reason: "The typecheck compiles these assertions; nothing imports them.", exports: ["valid", "validGlossary", "invalid", "invalidGlossary"] },
+      entry: { all: true, reason: "The typecheck compiles these assertions; nothing imports them.", exports: ["valid", "validGlossary", "invalid", "invalidGlossary"] },
       development: true,
       dependencies: { internal: ["api"] },
       rules: {
