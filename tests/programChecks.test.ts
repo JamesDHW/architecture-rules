@@ -56,7 +56,7 @@ const fixture = (rules: ProjectRules = {}) => {
     projects: { tsconfigs: ["tsconfig.json"] },
     rules,
     layers: {
-      domain: { description: "Domain", files: ["src/domain/**"], entry: { reason: "Exercised directly." } },
+      domain: { description: "Domain", files: ["src/domain/**"], entry: { all: true, reason: "Exercised directly." } },
       feature: { description: "Feature", files: ["src/feature/**"], dependencies: { internal: ["feature"] } },
     },
   });

@@ -21,9 +21,9 @@ const usedExports = (exports) => {
         return "no exports used";
     return exports === "all" ? "all exports public" : `exports ${exports.join(", ")}`;
 };
-const describeEntry = ({ reason, files, exports }) => {
-    const which = files === undefined ? "every file" : files.join(", ");
-    return `${which}; ${usedExports(exports)}: ${reason}`;
+const describeEntry = (entry) => {
+    const which = entry.all === true ? "every file" : entry.files.join(", ");
+    return `${which}; ${usedExports(entry.exports)}: ${entry.reason}`;
 };
 const layerLines = (layer, width) => {
     const detail = (label, value) => `${indent}${" ".repeat(width)}  ${column(label, 10)}${value}`;

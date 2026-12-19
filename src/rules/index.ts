@@ -63,6 +63,7 @@ import { preferSwitchRule } from "./preferSwitch.rule.js";
 import { preserveCleanupFailuresRule } from "./preserveCleanupFailures.rule.js";
 import { pureConditionsRule } from "./pureConditions.rule.js";
 import { explicitJsxPropsRule, exhaustiveDepsRule, jsxKeyRule, moduleScopeComponentsRule, rulesOfHooksRule } from "./react.rules.js";
+import { hookRules } from "./hooks/hooks.rules.js";
 import { readonlyTypePropertiesRule } from "./readonlyTypeProperties.rule.js";
 import { simpleTernariesRule } from "./simpleTernaries.rule.js";
 import { strictTypeScriptRule } from "./strictTypeScript.rule.js";
@@ -134,6 +135,7 @@ export const rules = [
   noShadowRule,
   awaitThenableRule,
   rulesOfHooksRule, exhaustiveDepsRule, jsxKeyRule,
+  ...hookRules,
   noBooleanCastRule, noUnneededTernaryRule, preferLogicalOverTernaryRule,
   noUselessAssignmentRule,
   namedPredicatesRule, namedDivisibilityRule, noElseRule, noCollapsibleIfRule, noBooleanIfElseRule,

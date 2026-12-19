@@ -28,7 +28,7 @@ describe("lint over several projects", () => {
         projects: { tsconfigs: ["tsconfig.json", "tsconfig.app.json"] },
         layers: {
           shared: { description: "Shared", files: ["src/shared/**"] },
-          app: { description: "App", files: ["src/app/**"], entry: { reason: "The bundler starts here.", exports: "all" }, dependencies: { internal: ["shared"] } },
+          app: { description: "App", files: ["src/app/**"], entry: { all: true, reason: "The bundler starts here.", exports: "all" }, dependencies: { internal: ["shared"] } },
         },
       });`,
     });

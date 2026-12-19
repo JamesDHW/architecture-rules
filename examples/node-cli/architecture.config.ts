@@ -19,7 +19,7 @@ export default defineArchitecture({
     cli: {
       description: "CLI input parsing and composition.",
       files: ["src/main.ts"],
-      entry: { reason: "package.json's bin runs this file." },
+      entry: { all: true, reason: "package.json's bin runs this file." },
       dependencies: { internal: ["domain", "adapter"], external: ["node:util"] },
     },
   },

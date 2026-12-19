@@ -2,12 +2,12 @@ import { realpathSync } from "node:fs";
 import { isExportDeclaration, isNamespaceExport, SyntaxKind } from "typescript/unstable/ast";
 import { isPresent } from "../core/guards.js";
 import { matches } from "./paths.js";
-/** Whether the file is an entry: its layer is marked entry, and the entry's files (all, by default) include it. */
+/** Whether the file is an entry: its layer is marked entry, and the entry covers every file of the layer or lists this one. */
 export const isEntryFile = (file) => {
     const { entry } = file.policy;
     if (entry === undefined)
         return false;
-    return entry.files === undefined || matches(file.relative, entry.files);
+    return entry.all === true || matches(file.relative, entry.files);
 };
 const keyOf = (file, name) => `${file}:${name}`;
 const sourceOf = (context, file) => {

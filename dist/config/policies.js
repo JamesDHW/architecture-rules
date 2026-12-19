@@ -70,16 +70,39 @@ const entryExports = (input, label) => {
     const names = strings(input, label);
     return names.issues.length === 0 ? names : checked([], [`${label} must be "all" or a list of export names`]);
 };
+/** Every file of the layer: the fallback while a setting is invalid, so validation can go on. */
+const everyFile = { all: true };
+const listedFiles = (input, label) => {
+    const listed = patterns(input, `${label}.files`);
+    const isEmpty = listed.issues.length === 0 && listed.value.length === 0;
+    if (isEmpty)
+        return checked(everyFile, [`${label}.files must list at least one file; set all: true if every file of the layer is an entry`]);
+    return checked({ files: listed.value }, listed.issues);
+};
+/** Exactly one of files and all: an entry names its files, or says outright that every file of the layer is one. */
+const entryFiles = (input, label) => {
+    const { files, all } = input;
+    const isBoth = files !== undefined && all !== undefined;
+    if (isBoth)
+        return checked(everyFile, [`${label} sets both files and all: list the entry files, or set all: true, not both`]);
+    if (files !== undefined)
+        return listedFiles(files, label);
+    if (all === true)
+        return checked(everyFile);
+    if (all !== undefined)
+        return checked(everyFile, [`${label}.all must be true; to make only some files entries, list them in files`]);
+    return checked(everyFile, [`${label} must list its entry files in files, or set all: true if every file of the layer is an entry`]);
+};
 export const entryPoint = (value, label) => {
     const input = fields(value, ENTRY_FIELDS, label);
     const reason = text(input.value.reason, `${label}.reason`);
-    const files = optional(input.value.files, (entryFiles) => patterns(entryFiles, `${label}.files`));
+    const which = entryFiles(input.value, label);
     const exports = optional(input.value.exports, (entryExportsValue) => entryExports(entryExportsValue, `${label}.exports`));
     return checked({
         reason: reason.value,
-        ...(files.value === undefined ? {} : { files: files.value }),
+        ...which.value,
         ...(exports.value === undefined ? {} : { exports: exports.value }),
-    }, [...input.issues, ...reason.issues, ...files.issues, ...exports.issues]);
+    }, [...input.issues, ...reason.issues, ...which.issues, ...exports.issues]);
 };
 export const developmentOnly = (value, label) => {
     return typeof value === "boolean" ? checked(value) : checked(false, [`${label} must be true or false`]);

@@ -43,7 +43,7 @@ export default defineArchitecture({
     app: {
       description: "Starts the program.",
       files: ["src/main.ts"],
-      entry: { reason: "package.json's bin runs this file." },
+      entry: { all: true, reason: "package.json's bin runs this file." },
       dependencies: { internal: ["domain", "adapter"] },
     },
     domain: {
@@ -59,7 +59,7 @@ export default defineArchitecture({
     tests: {
       description: "One test file per subject.",
       files: ["tests/**/*.test.ts"],
-      entry: { reason: "The test runner loads every test file." },
+      entry: { all: true, reason: "The test runner loads every test file." },
       development: true,
       dependencies: { internal: ["domain", "adapter"], external: ["vitest"] },
     },
@@ -200,14 +200,15 @@ A generated layer is still classified, named, import-checked and type-checked. I
 route: {
   description: "One file per URL.",
   files: ["src/routes/**/*.tsx"],
-  entry: { reason: "The router loads every route file.", exports: ["Route"] },
+  entry: { all: true, reason: "The router loads every route file.", exports: ["Route"] },
   dependencies: { internal: ["component", "domain"], external: ["@tanstack/react-router"] },
 },
 ```
 
-- `files` (optional): only these files of the layer are entries; every file of the layer by default.
+- `files` or `all: true` (one of them, required): `files` lists which of the layer's files are entries. `all: true` makes every file of the layer one, for a router or test runner that loads every file it finds. Then a new file in the layer is reachable the moment it exists and can never be reported as unused, so it is never the default: say so explicitly.
 - `exports` (optional): the exports something outside the program uses, by name, or `"all"` for a public API such as a library's index. By default none: being loaded is not being imported, so any export of an entry file is reported as unused.
 - `package.json`'s `main`, `exports` and `bin` are not entries by themselves; mark the layer that holds them.
+- The checker ignores frameworks' own conventions for entries, such as every Next.js page and route file: a framework file is an entry only through its layer.
 
 **Development layers** (`development: true`) hold code that never ships: tests, stories, scripts, tool configuration. They may use devDependencies, and they keep no production code alive: a file or export only a development layer uses is reported by `production-reachability`. Tool configuration such as `vite.config.ts` must be in a tsconfig and a layer, like any other source; otherwise the packages it imports look unused.
 

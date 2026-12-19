@@ -53,38 +53,52 @@ Each page explains one rule: why it exists, what to write instead, when a suppre
 | [`named-jsx-handlers`](named-jsx-handlers.md) | Name every non-pass-through React handler | Lint rule | error by default |
 | [`named-predicates`](named-predicates.md) | Name your predicates | Lint rule | error by default |
 | [`neutral-collection-results`](neutral-collection-results.md) | Use collection operations' neutral empty behavior | Lint rule, built on `unicorn/no-useless-length-check` | error by default |
+| [`no-adjust-state-on-prop-change`](no-adjust-state-on-prop-change.md) | Do not adjust state in an effect when a value changes | Lint rule | error by default |
 | [`no-array-mutation`](no-array-mutation.md) | Build new arrays instead of changing them in place | Lint rule | error by default |
 | [`no-await-in-loop`](no-await-in-loop.md) | Do not await inside a loop | Lint rule, built on `eslint/no-await-in-loop` | error by default |
 | [`no-binding-alias`](no-binding-alias.md) | Do not rename values through aliases | Lint rule | error by default |
 | [`no-boolean-cast`](no-boolean-cast.md) | Do not cast into a boolean | Lint rule, built on `eslint/no-implicit-coercion` | error by default, with options `[{"boolean":true,"number":false,"string":false}]` |
 | [`no-boolean-if-else`](no-boolean-if-else.md) | Pass booleans directly instead of branching | Lint rule | error by default |
 | [`no-captured-mutation`](no-captured-mutation.md) | Keep long-lived state in *.state.ts modules | Lint rule | error by default |
+| [`no-chain-state-updates`](no-chain-state-updates.md) | Do not chain state updates through effects | Lint rule | error by default |
 | [`no-collapsible-if`](no-collapsible-if.md) | Do not nest a sole if inside another if | Lint rule | error by default |
+| [`no-constant-ref`](no-constant-ref.md) | Use a constant, not a ref that never changes | Lint rule | error by default |
 | [`no-cycle`](no-cycle.md) | Forbid circular dependencies | Lint rule, built on `import/no-cycle` | error by default |
 | [`no-deep-relative-imports`](no-deep-relative-imports.md) | Warn on deeply ascending relative imports | Lint rule | warn by default |
+| [`no-derived-state`](no-derived-state.md) | Compute derived values during render | Lint rule | error by default |
 | [`no-discarded-errors`](no-discarded-errors.md) | Do not turn errors into empty values | Program check, with type information | error by default |
 | [`no-duplicate-switch-cases`](no-duplicate-switch-cases.md) | Do not repeat switch case values | Lint rule, built on `eslint/no-duplicate-case` | error by default |
 | [`no-else`](no-else.md) | Do not use else | Lint rule | error by default |
 | [`no-embedded-code`](no-embedded-code.md) | Keep code and markup out of strings | Lint rule | error by default |
 | [`no-empty-branches`](no-empty-branches.md) | Remove empty conditional branches | Lint rule | error by default |
 | [`no-enums`](no-enums.md) | Use literal unions instead of enums | Lint rule | error by default |
+| [`no-event-handler`](no-event-handler.md) | Run event logic in the event handler | Lint rule | error by default |
 | [`no-explicit-any`](no-explicit-any.md) | Isolate unchecked type escapes at boundaries | Lint rule, built on `typescript/no-explicit-any` | error by default |
+| [`no-external-store-subscription`](no-external-store-subscription.md) | Subscribe to external stores with useSyncExternalStore | Lint rule | error by default |
 | [`no-fallthrough-cases-in-switch`](no-fallthrough-cases-in-switch.md) | Do not fall through switch cases | TypeScript compiler options `{"noFallthroughCasesInSwitch":true}` |  |
 | [`no-finally`](no-finally.md) | Sequence normalized operations and cleanup without finally | Lint rule | error by default |
 | [`no-floating-promises`](no-floating-promises.md) | Do not ignore promises | Lint rule, built on `typescript/no-floating-promises` | error by default |
 | [`no-for-each`](no-for-each.md) | Do not use forEach | Lint rule, built on `unicorn/no-array-for-each` | error by default |
 | [`no-implicit-override`](no-implicit-override.md) | Mark override methods explicitly | TypeScript compiler options `{"noImplicitOverride":true}` |  |
 | [`no-implicit-returns`](no-implicit-returns.md) | Require every code path to return | TypeScript compiler options `{"noImplicitReturns":true}` |  |
+| [`no-initialize-state`](no-initialize-state.md) | Initialise state where it is declared | Lint rule | error by default |
 | [`no-let`](no-let.md) | Declare every binding with const | Lint rule | error by default |
 | [`no-loop-jumps`](no-loop-jumps.md) | Replace loop jumps with selection or focused operations | Lint rule | error by default |
 | [`no-misused-promises`](no-misused-promises.md) | Do not misuse promises in conditionals or listeners | Lint rule, built on `typescript/no-misused-promises` | error by default, with options `[{"checksVoidReturn":{"attributes":false}}]` |
 | [`no-non-null-assertion`](no-non-null-assertion.md) | Do not use non-null assertions | Lint rule, built on `typescript/no-non-null-assertion` | error by default |
 | [`no-param-reassign`](no-param-reassign.md) | Do not mutate inputs | Lint rule, built on `eslint/no-param-reassign` | error by default, with options `[{"props":true}]` |
+| [`no-pass-data-to-parent`](no-pass-data-to-parent.md) | Load data where it is used | Lint rule | error by default |
+| [`no-pass-live-state-to-parent`](no-pass-live-state-to-parent.md) | Lift state instead of reporting it to a parent | Lint rule | error by default |
 | [`no-raw-exceptions`](no-raw-exceptions.md) | Confine raw exceptions to explicit adapters | Lint rule | error by default |
+| [`no-render-ref-access`](no-render-ref-access.md) | Read and write refs only outside render | Lint rule, built on `react/refs` | error by default |
+| [`no-reset-all-state-on-prop-change`](no-reset-all-state-on-prop-change.md) | Reset a component's state with a key | Lint rule | error by default |
+| [`no-set-state-in-render`](no-set-state-in-render.md) | Do not set state unconditionally during render | Lint rule, built on `react/set-state-in-render` | error by default |
 | [`no-shadow`](no-shadow.md) | Do not hide a name from an enclosing scope | Lint rule, built on `eslint/no-shadow` | error by default |
+| [`no-static-memoization`](no-static-memoization.md) | Declare static values at module scope, not in useMemo or useCallback | Lint rule | error by default |
 | [`no-ts-comments`](no-ts-comments.md) | Do not use @ts-ignore or @ts-expect-error | Lint rule, built on `typescript/ban-ts-comment` | error by default, with options `[{"ts-expect-error":true,"ts-ignore":true,"ts-nocheck":true}]` |
 | [`no-type-assertions`](no-type-assertions.md) | Do not use unchecked type assertions | Lint rule | error by default |
 | [`no-unneeded-ternary`](no-unneeded-ternary.md) | Do not use a ternary as a boolean detour | Lint rule, built on `eslint/no-unneeded-ternary` | error by default |
+| [`no-unneeded-use-callback`](no-unneeded-use-callback.md) | Use useCallback only where a function's identity is compared | Lint rule | error by default |
 | [`no-unreachable-statements`](no-unreachable-statements.md) | Remove unreachable statements after terminal exits | Lint rule, built on `eslint/no-unreachable` | error by default |
 | [`no-unsafe-argument`](no-unsafe-argument.md) | Do not pass unsafe types as arguments | Lint rule, built on `typescript/no-unsafe-argument` | error by default |
 | [`no-unsafe-assignment`](no-unsafe-assignment.md) | Do not assign unsafe types | Lint rule, built on `typescript/no-unsafe-assignment` | error by default |
@@ -94,6 +108,7 @@ Each page explains one rule: why it exists, what to write instead, when a suppre
 | [`no-unsafe-type-assertion`](no-unsafe-type-assertion.md) | Do not use narrowing type assertions | Lint rule, built on `typescript/no-unsafe-type-assertion` | off by default |
 | [`no-useless-assignment`](no-useless-assignment.md) | Do not keep a result for later through a detour | Lint rule, built on `eslint/no-useless-assignment` | error by default |
 | [`no-var`](no-var.md) | Do not use var | Lint rule, built on `eslint/no-var` | error by default |
+| [`no-void-use-memo`](no-void-use-memo.md) | Use the value useMemo returns | Lint rule, built on `react/void-use-memo` | error by default |
 | [`nullish-defaults`](nullish-defaults.md) | Use nullish coalescing for missing-value defaults | Lint rule, built on `typescript/prefer-nullish-coalescing` | error by default |
 | [`one-path-one-result`](one-path-one-result.md) | Combine adjacent guards with the same terminal outcome | Lint rule | warn by default |
 | [`prefer-arrow-callback`](prefer-arrow-callback.md) | Prefer arrow functions for callbacks | Lint rule, built on `eslint/prefer-arrow-callback` | error by default |
@@ -130,3 +145,4 @@ Each page explains one rule: why it exists, what to write instead, when a suppre
 | [`unused-permissions`](unused-permissions.md) | Grant only the dependencies a layer uses | Configuration check, set project-wide | error by default |
 | [`unused-terms`](unused-terms.md) | Define only the terms the code uses | Configuration check, set project-wide | error by default |
 | [`unused-types`](unused-types.md) | Export only types that are imported | Dead-code check | error by default |
+| [`valid-use-memo`](valid-use-memo.md) | Call useMemo with a plain callback and dependency list | Lint rule, built on `react/use-memo` | error by default |

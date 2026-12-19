@@ -32,9 +32,9 @@ const monorepo = () => {
     layers: {
       lib: { description: "Library", files: ["packages/lib/src/**"], exclude: ["packages/lib/src/testing/**", "**/*.test.ts"] },
       testSupport: { description: "Test helpers", files: ["packages/lib/src/testing/**"], development: true },
-      app: { description: "App", files: ["apps/app/src/**"], entry: { reason: "The app starts here." } },
-      tests: { description: "Tests", files: ["packages/lib/src/util.test.ts"], entry: { reason: "The runner loads tests." }, development: true },
-      script: { description: "Scripts", files: ["scripts/**"], entry: { reason: "package.json scripts run these." } },
+      app: { description: "App", files: ["apps/app/src/**"], entry: { all: true, reason: "The app starts here." } },
+      tests: { description: "Tests", files: ["packages/lib/src/util.test.ts"], entry: { all: true, reason: "The runner loads tests." }, development: true },
+      script: { description: "Scripts", files: ["scripts/**"], entry: { all: true, reason: "package.json scripts run these." } },
       tooling: { description: "Configuration", files: ["architecture.config.ts"], development: true },
     },
   });
@@ -74,7 +74,7 @@ describe("public exports", () => {
     const architecture = defineArchitecture({
       projects: { tsconfigs: ["tsconfig.json"] },
       layers: {
-        api: { description: "API", files: ["src/index.ts"], entry: { reason: "Package entry.", exports: "all" } },
+        api: { description: "API", files: ["src/index.ts"], entry: { all: true, reason: "Package entry.", exports: "all" } },
         domain: { description: "Domain", files: ["src/domain/**"] },
       },
     });

@@ -54,11 +54,18 @@ export type GeneratedSetting = { readonly reason: string };
  */
 export type EntrySetting = {
   readonly reason: string;
-  /** Root-relative patterns: only these files of the layer are entries. Every file of the layer by default. */
-  readonly files?: readonly string[];
   /** Exports something outside the program uses: their names, or "all" for a public API. None by default. */
   readonly exports?: readonly string[] | "all";
-};
+} & EntryFiles;
+/**
+ * Which of the layer's files are entries: the ones listed, or every one. Every one means a new file in the layer is
+ * reachable the moment it exists, so nothing in it can be reported as unused; that is never a default.
+ */
+type EntryFiles =
+  /** Root-relative patterns: only these files of the layer are entries. */
+  | { readonly files: readonly string[]; readonly all?: never }
+  /** Every file of the layer is an entry, as when a router or test runner loads every file it finds. */
+  | { readonly all: true; readonly files?: never };
 type LayerRole<GlossaryName extends string = string> = {
   /**
    * The glossaries whose terms this layer's names must use. A layer with none is not checked, so technical layers

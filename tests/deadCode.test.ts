@@ -23,11 +23,11 @@ const fixture = (rules: ProjectRules = {}) => {
     projects: { tsconfigs: ["tsconfig.json"] },
     rules,
     layers: {
-      app: { description: "App", files: ["src/main.ts"], entry: { reason: "The bundler starts here." } },
+      app: { description: "App", files: ["src/main.ts"], entry: { all: true, reason: "The bundler starts here." } },
       domain: { description: "Domain", files: ["src/domain/**"] },
-      route: { description: "Routes", files: ["src/routes/**"], entry: { reason: "The router loads routes.", exports: ["Route"] } },
-      api: { description: "API", files: ["src/index.ts"], entry: { reason: "Package entry.", exports: "all" } },
-      tests: { description: "Tests", files: ["tests/**"], entry: { reason: "The runner loads tests.", exports: ["checked"] }, development: true },
+      route: { description: "Routes", files: ["src/routes/**"], entry: { all: true, reason: "The router loads routes.", exports: ["Route"] } },
+      api: { description: "API", files: ["src/index.ts"], entry: { all: true, reason: "Package entry.", exports: "all" } },
+      tests: { description: "Tests", files: ["tests/**"], entry: { all: true, reason: "The runner loads tests.", exports: ["checked"] }, development: true },
     },
   });
   const opened = openFixtureProjects(root, architecture);
@@ -67,6 +67,27 @@ describe("dead-code stage", () => {
     expect(findings.find((finding) => finding.ruleId === "unused-types")?.severity).toBe("warning");
     expect(summary(findings.filter((finding) => finding.ruleId === "unused-dependencies"))).toEqual([
       "unused-dependencies architecture.config.ts: unused-dependencies allows sharp, but nothing needs that allowance. Remove it.",
+    ]);
+  });
+
+  it("ignores Next.js's own page conventions: a page is an entry only through its layer", async () => {
+    const root = temporaryRoot("architecture-dead-code-next-");
+    writeFiles(root, {
+      "package.json": JSON.stringify({ name: "fixture", private: true, type: "module", dependencies: { next: "16.0.0" }, devDependencies: { "architecture-rules": "1.0.0" } }),
+      "tsconfig.json": tsconfigJson({ target: "ES2022", module: "ESNext", moduleResolution: "Bundler" }, { include: ["app/**/*.ts"] }),
+      "app/page.ts": "const HomePage = (): string => 'home';\nexport default HomePage;\n",
+      "app/classic/page.ts": "const ClassicPage = (): string => 'classic';\nexport default ClassicPage;\n",
+    });
+    const architecture = defineArchitecture({
+      projects: { tsconfigs: ["tsconfig.json"] },
+      rules: { "unused-dependencies": { options: { allow: ["next"] }, reason: "The fixture runs no Next.js." } },
+      layers: { page: { description: "Pages", files: ["app/**"], entry: { reason: "Next.js serves the home page.", files: ["app/page.ts"], exports: ["default"] } } },
+    });
+    const opened = openFixtureProjects(root, architecture);
+    const findings = await deadCode(root, { architecture, files: inventory(root, architecture, opened.sources).files, projects: opened.projects, configFile: "architecture.config.ts" });
+    if (findings instanceof Error) return expect.unreachable(findings.message);
+    expect(summary(findings.filter((finding) => finding.ruleId === "unused-files"))).toEqual([
+      "unused-files app/classic/page.ts: Nothing imports this file, and its layer is not an entry.",
     ]);
   });
 

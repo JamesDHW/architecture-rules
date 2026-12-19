@@ -1,0 +1,1 @@
+{"version":3,"file":"noUnneededUseCallback.cases.d.ts","sourceRoot":"","sources":["../../../src/rules/cases/noUnneededUseCallback.cases.ts"],"names":[],"mappings":"AAAA,OAAO,EAAmB,KAAK,SAAS,EAAE,MAAM,yBAAyB,CAAC;AAE1E,eAAO,MAAM,0BAA0B,EAAE,SAAS,SAAS,EA0C1D,CAAC"}
